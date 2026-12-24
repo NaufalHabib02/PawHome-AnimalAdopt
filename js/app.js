@@ -113,18 +113,25 @@
     const $ = (selector, root = document) =>
         root.querySelector(selector);
 
+    // Semua data demo disimpan di browser, jadi kegagalan storage perlu ditangani.
     const read = (key, fallback) => {
         try {
-            const value = localStorage.getItem(key);
-            return value ? JSON.parse(value) : fallback;
+            const raw = localStorage.getItem(key);
+            return raw === null ? fallback : JSON.parse(raw);
         } catch (error) {
-            console.error("Gagal membaca data:", error);
+            console.warn(`Data ${key} tidak bisa dibaca:`, error);
             return fallback;
         }
     };
 
     const save = (key, value) => {
-        localStorage.setItem(key, JSON.stringify(value));
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+            return true;
+        } catch (error) {
+            console.error(`Data ${key} gagal disimpan:`, error);
+            return false;
+        }
     };
 
     const pets = () => {
@@ -721,7 +728,14 @@
 
             });
 
-            save(KEY_APPS, list);
+            if (!save(KEY_APPS, list)) {
+                $("#adopt-alert").innerHTML = `
+                    <div class="alert alert-danger">
+                        Pengajuan belum tersimpan. Ruang penyimpanan browser mungkin penuh.
+                    </div>
+                `;
+                return;
+            }
 
             $("#adopt-alert").innerHTML = `
                 <div class="toast-message">
@@ -1023,6 +1037,7 @@
                 : "Lainnya";
 
             form.elements.usia.value = pet.usia || "Anak";
+            form.elements.umur.value = pet.umur || pet.usia || "";
 
             form.elements.kelamin.value =
                 pet.kelamin || "Tidak Diketahui";
@@ -1262,7 +1277,7 @@
 
                             usia: data.usia,
 
-                            umur: data.usia,
+                            umur: data.umur.trim() || data.usia,
 
                             kelamin: data.kelamin || "Tidak Diketahui",
 
@@ -1299,7 +1314,7 @@
 
                             usia: data.usia,
 
-                            umur: data.usia,
+                            umur: data.umur.trim() || data.usia,
 
                             kelamin: data.kelamin || "Tidak Diketahui",
 
