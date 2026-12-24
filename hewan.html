@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daftar Hewan — PawHome</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="pets">
+    <div id="site-nav"></div>
+    <main class="container page-space">
+      <div class="catalog-text-panel">
+          <span class="eyebrow">Katalog sahabat</span>
+          <h1 class="display-title">
+              Temukan teman barumu
+          </h1>
+          <p class="lead-copy">
+              Gunakan filter untuk menemukan hewan yang cocok dengan keluargamu.
+          </p>
+      </div>
+      <div class="filter-bar row g-2 align-items-end mb-4">
+        <div class="col-md-5">
+          <label class="form-label">Cari nama hewan</label
+          ><input
+            id="search-pet"
+            class="form-control custom-input"
+            placeholder="Contoh: Mochi"
+          />
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Jenis</label
+          ><select id="filter-type" class="form-select custom-input">
+            <option value="">Semua jenis</option>
+            <option>Kucing</option>
+            <option>Anjing</option>
+            <option>Kelinci</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Usia</label
+          ><select id="filter-age" class="form-select custom-input">
+            <option value="">Semua usia</option>
+            <option>Anak</option>
+            <option>Muda</option>
+            <option>Dewasa</option>
+          </select>
+        </div>
+        <div class="col-md-1">
+          <button id="reset-filter" class="btn btn-outline-custom w-100">
+            Reset
+          </button>
+        </div>
+      </div>
+      <div class="row g-4" id="pet-list"></div>
+      <p id="empty-pets" class="empty-state d-none">
+        Belum ada hewan yang cocok dengan pencarianmu.
+      </p>
+    </main>
+    <div id="site-footer"></div>
+    <script src="js/app.js"></script>
+  </body>
+</html>
