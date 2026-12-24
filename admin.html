@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Dashboard Admin — PawHome</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="admin">
+
+    <div id="site-nav"></div>
+
+    <main class="container page-space">
+
+        <div class="admin-header">
+            <div>
+                <span class="eyebrow">Ruang administrator</span>
+                <h1>Dashboard PawHome</h1>
+                <p class="muted">
+                    Pantau aktivitas adopsi dan kelola data platform.
+                </p>
+            </div>
+
+            <span class="admin-chip">Administrator</span>
+        </div>
+
+        <div class="row g-3 mb-4" id="admin-stats"></div>
+
+        <div class="row g-4">
+
+            <!-- FORM TAMBAH / EDIT HEWAN -->
+            <div class="col-lg-5">
+                <div class="form-panel">
+
+                    <h2 class="h4 mb-3" id="pet-form-title">
+                        Tambah Hewan
+                    </h2>
+
+                    <form id="add-pet-form" class="row g-2">
+
+                        <!-- NAMA HEWAN -->
+                        <div class="col-12">
+                            <label class="form-label" for="pet-name">
+                                Nama Hewan
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pet-name"
+                                class="form-control custom-input"
+                                name="nama"
+                                placeholder="Masukkan nama hewan"
+                                required
+                            >
+                        </div>
+
+                        <!-- JENIS HEWAN -->
+                        <div class="col-6">
+                            <label class="form-label" for="pet-type">
+                                Jenis Hewan
+                            </label>
+
+                            <select
+                                id="pet-type"
+                                class="form-select custom-input"
+                                name="jenis"
+                                required
+                            >
+                                <option value="Kucing">Kucing</option>
+                                <option value="Anjing">Anjing</option>
+                                <option value="Kelinci">Kelinci</option>
+                                <option value="Burung">Burung</option>
+                                <option value="Hamster">Hamster</option>
+                                <option value="Marmut">Marmut</option>
+                                <option value="Ikan">Ikan</option>
+                                <option value="Kura-kura">Kura-kura</option>
+                                <option value="Landak Mini">Landak Mini</option>
+                                <option value="Ferret">Ferret</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+
+                        <!-- USIA -->
+                        <div class="col-6">
+                            <label class="form-label" for="pet-age">
+                                Usia
+                            </label>
+
+                            <select
+                                id="pet-age"
+                                class="form-select custom-input"
+                                name="usia"
+                                required
+                            >
+                                <option value="Anak">Anak</option>
+                                <option value="Muda">Muda</option>
+                                <option value="Dewasa">Dewasa</option>
+                                <option value="Senior">Senior</option>
+                            </select>
+                        </div>
+
+                        <!-- UMUR LEBIH RINCI -->
+                        <div class="col-12">
+                            <label class="form-label" for="pet-age-detail">
+                                Umur (opsional)
+                            </label>
+                            <input
+                                type="text"
+                                id="pet-age-detail"
+                                class="form-control custom-input"
+                                name="umur"
+                                placeholder="Contoh: 8 bulan atau 2 tahun"
+                            >
+                        </div>
+
+                        <!-- JENIS KELAMIN -->
+                        <div class="col-12">
+                            <label class="form-label" for="pet-gender">
+                                Jenis Kelamin
+                            </label>
+
+                            <select
+                                id="pet-gender"
+                                class="form-select custom-input"
+                                name="kelamin"
+                                required
+                            >
+                                <option value="Jantan">Jantan</option>
+                                <option value="Betina">Betina</option>
+                                <option value="Tidak Diketahui">
+                                    Tidak Diketahui
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- RAS -->
+                        <div class="col-12">
+                            <label class="form-label" for="pet-breed">
+                                Ras / Deskripsi Singkat
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pet-breed"
+                                class="form-control custom-input"
+                                name="ras"
+                                placeholder="Contoh: Persia Mix, Golden Mix, Lokal"
+                                required
+                            >
+                        </div>
+
+                        <!-- KARAKTER -->
+                        <div class="col-12">
+                            <label class="form-label" for="pet-character">
+                                Karakter Hewan
+                            </label>
+
+                            <textarea
+                                id="pet-character"
+                                class="form-control custom-input"
+                                name="karakter"
+                                rows="3"
+                                placeholder="Contoh: Ramah, aktif, manja, dan suka bermain."
+                                required
+                            ></textarea>
+
+                            <small class="text-muted">
+                                Jelaskan sifat atau karakter hewan.
+                            </small>
+                        </div>
+
+                        <!-- FOTO HEWAN -->
+                        <div class="col-12">
+
+                            <label class="form-label" for="pet-photo-file">
+                                Foto Hewan
+                            </label>
+
+                            <input
+                                type="file"
+                                class="form-control custom-input"
+                                id="pet-photo-file"
+                                name="foto"
+                                accept="image/jpeg,image/png,image/webp"
+                            >
+
+                            <small class="text-muted" id="photo-help">
+                                Pilih foto dari komputer atau laptop.
+                                Format JPG, JPEG, PNG, atau WEBP.
+                                Maksimal 2 MB.
+                            </small>
+
+                            <!-- PREVIEW FOTO -->
+                            <div
+                                id="pet-photo-preview-wrap"
+                                class="mt-3 d-none"
+                            >
+                                <p class="fw-semibold">
+                                    Pratinjau Foto:
+                                </p>
+
+                                <img
+                                    id="pet-photo-preview"
+                                    src=""
+                                    alt="Pratinjau foto hewan"
+                                    style="
+                                        width: 200px;
+                                        height: 160px;
+                                        object-fit: cover;
+                                        border-radius: 12px;
+                                    "
+                                >
+
+                                <br>
+
+                                <button
+                                    type="button"
+                                    id="clear-pet-photo"
+                                    class="btn btn-sm btn-outline-danger mt-2"
+                                >
+                                    Hapus Foto Baru
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <!-- URL FOTO -->
+                        <div class="col-12">
+
+                            <label
+                                class="form-label mt-3"
+                                for="pet-photo-url"
+                            >
+                                Atau gunakan URL Foto (Opsional)
+                            </label>
+
+                            <input
+                                type="url"
+                                class="form-control custom-input"
+                                id="pet-photo-url"
+                                name="fotoUrl"
+                                placeholder="https://..."
+                            >
+
+                            <small class="text-muted">
+                                Isi bagian ini jika ingin menggunakan foto dari internet.
+                            </small>
+
+                        </div>
+
+                        <!-- TOMBOL SIMPAN -->
+                        <div class="col-12 mt-3">
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary-custom w-100"
+                                id="pet-submit-button"
+                            >
+                                Simpan Hewan
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                                id="cancel-edit-button"
+                            >
+                                Batal Edit
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- DAFTAR HEWAN -->
+            <div class="col-lg-7">
+                <div class="table-panel">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="h4 mb-0">Daftar Hewan</h2>
+
+                        <span class="small muted">
+                            Kelola katalog
+                        </span>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Jenis</th>
+                                    <th>Usia</th>
+                                    <th>Kelamin</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="admin-pets"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- DAFTAR PENGADOPSI -->
+        <div class="table-panel mt-4">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                <h2 class="h4 mb-0">
+                    Daftar Pengadopsi
+                </h2>
+
+                <input
+                    type="text"
+                    id="admin-search"
+                    class="form-control custom-input search-small"
+                    placeholder="Cari nama / hewan..."
+                >
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>WhatsApp</th>
+                            <th>Hewan</th>
+                            <th>Tanggal</th>
+                            <th>Status</th>
+                            <th>Ubah Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="admin-applications"></tbody>
+
+                </table>
+
+            </div>
+
+            <p
+                id="no-applications"
+                class="muted small mb-0 d-none"
+            >
+                Belum ada pengajuan adopsi.
+            </p>
+
+        </div>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
