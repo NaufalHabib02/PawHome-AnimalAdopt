@@ -51,7 +51,7 @@ Dalam pembuatan website PawHome, teknologi yang digunakan yaitu:
 
 ## Struktur Folder
 
-text
+```text
 WebPawHome/
 │
 ├── index.html
@@ -73,6 +73,8 @@ WebPawHome/
 │   └── image/
 │
 └── README.md
+```
+
 
 ## Cara Menjalankan Website
 
