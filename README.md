@@ -1,12 +1,12 @@
-# 🐾 PawHome - Website Adopsi Hewan
+# PawHome - Website Adopsi Hewan
 
-## 📌 Deskripsi Website
+## Deskripsi Website
 
 PawHome merupakan website yang dibuat untuk membantu orang-orang yang ingin mengadopsi hewan peliharaan. Melalui website ini, pengunjung bisa melihat berbagai hewan yang tersedia untuk diadopsi dan mengetahui informasi mengenai hewan tersebut.
 
 Website ini dibuat sebagai salah satu proyek pembelajaran dalam bidang pengembangan website. Tujuan pembuatannya adalah menerapkan HTML, CSS, Bootstrap, dan JavaScript ke dalam sebuah website yang memiliki tampilan menarik dan mudah digunakan.
 
-## 🎯 Tujuan Pembuatan
+## Tujuan Pembuatan
 
 Tujuan dari pembuatan website PawHome adalah:
 - Memudahkan masyarakat mencari hewan yang ingin diadopsi.
@@ -14,7 +14,7 @@ Tujuan dari pembuatan website PawHome adalah:
 - Mempermudah proses pengajuan adopsi.
 - Membantu admin dalam mengelola data hewan dan pengajuan adopsi.
 
-## ✨ Fitur yang Tersedia
+## Fitur yang Tersedia
 
 Berikut beberapa fitur yang terdapat pada website PawHome:
 
@@ -39,7 +39,7 @@ Berikut beberapa fitur yang terdapat pada website PawHome:
 7. *Dashboard Admin*  
    Admin dapat melihat data hewan, menambahkan data, mengedit, menghapus, dan mengelola pengajuan adopsi.
 
-   ## 🛠️ Teknologi yang Digunakan
+   ## Teknologi yang Digunakan
 
 Dalam pembuatan website PawHome, teknologi yang digunakan yaitu:
 
@@ -49,7 +49,7 @@ Dalam pembuatan website PawHome, teknologi yang digunakan yaitu:
 - *JavaScript* untuk menambahkan fungsi dan interaksi pada website.
 - *LocalStorage* untuk menyimpan data sementara pada browser.
 
-## 📂 Struktur Folder
+## Struktur Folder
 
 text
 WebPawHome/
@@ -74,7 +74,7 @@ WebPawHome/
 │
 └── README.md
 
-## 🚀 Cara Menjalankan Website
+## Cara Menjalankan Website
 
 Untuk menjalankan website PawHome, ikuti langkah berikut:
 
@@ -86,7 +86,7 @@ Untuk menjalankan website PawHome, ikuti langkah berikut:
 6. Pilih *Open with Live Server*.
 7. Website akan terbuka melalui browser.
 
-## 🔑 Akun Login Demo
+## Akun Login Demo
 
 Berikut akun yang bisa digunakan untuk mencoba fitur login:
 
@@ -95,13 +95,13 @@ Berikut akun yang bisa digunakan untuk mencoba fitur login:
 | Admin | admin@pawhome.test | admin123 |
 | Tamu | tamu@pawhome.test | tamu123 |
 
-## 💾 Penyimpanan Data
+## Penyimpanan Data
 
 Pada website PawHome, penyimpanan data menggunakan LocalStorage. Jadi, data yang dimasukkan dapat tersimpan di browser tanpa harus menggunakan database.
 
 Data yang disimpan meliputi data hewan, pengajuan adopsi, dan informasi login demo.
 
-## 📝 Kesimpulan
+## Kesimpulan
 
 Dengan dibuatnya website PawHome, saya dapat mempelajari bagaimana cara membangun sebuah website menggunakan HTML, CSS, Bootstrap, dan JavaScript. Selain itu, proyek ini juga memberikan pengalaman dalam membuat fitur seperti login, pengelolaan data, dan formulir pengajuan adopsi.
 
@@ -109,4 +109,4 @@ Saya berharap website PawHome dapat menjadi contoh sederhana bagaimana teknologi
 
 ---
 
-*PawHome - Temukan Sahabat dan Berikan Mereka Rumah Baru. 🐾*
+*PawHome - Temukan Sahabat dan Berikan Mereka Rumah Baru.*
