@@ -39,7 +39,7 @@ Berikut beberapa fitur yang terdapat pada website PawHome:
 7. *Dashboard Admin*  
    Admin dapat melihat data hewan, menambahkan data, mengedit, menghapus, dan mengelola pengajuan adopsi.
 
-   ## Teknologi yang Digunakan
+## Teknologi yang Digunakan
 
 Dalam pembuatan website PawHome, teknologi yang digunakan yaitu:
 
